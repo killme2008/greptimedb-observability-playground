@@ -71,5 +71,5 @@ The verify script places an order and checks that traces/logs, host metrics, and
 - Request counts include only server spans. Business services report over OTLP to the otel-collector, which then writes to the external GreptimeDB over OTLP HTTP with Basic Auth.
 - `init-flows` creates the `service_error_rate_1m` Flow via SQL; it waits for the first trace before running `CREATE FLOW`.
 - If GreptimeDB has auth disabled: remove `extensions`, the `auth` block in each exporter, and `service.extensions` from `otelcol-config-greptime.yml`, and drop the username/password variables from `compose.greptime.yaml`.
-- The traces `x-greptime-pipeline-name: greptime_trace_v1` header requires a pipeline of the same name in the external GreptimeDB; otherwise remove that header or create the pipeline first.
+- The traces `x-greptime-pipeline-name: greptime_trace_v2` header requires a pipeline of the same name in the external GreptimeDB; otherwise remove that header or create the pipeline first.
 - The launcher uses the `greptime-demo` Compose project and stores generated files in `.runtime/`. Collector configuration is in [otelcol-config-greptime.yml](otelcol-config-greptime.yml); the Prometheus template is in [prometheus.yml](prometheus.yml).

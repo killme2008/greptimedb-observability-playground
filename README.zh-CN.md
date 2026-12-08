@@ -71,5 +71,5 @@ python3 demo.py down
 - 请求量只统计 server spans。业务服务统一通过 OTLP 上报到 otel-collector，再经 OTLP HTTP（Basic Auth）写入外部 GreptimeDB。
 - `init-flows` 通过 SQL 创建 `service_error_rate_1m` Flow，并会等待第一条 trace 到达后再执行 `CREATE FLOW`。
 - 若 GreptimeDB 未开启认证：删除 `otelcol-config-greptime.yml` 中的 `extensions`、各 exporter 的 `auth` 以及 `service.extensions`，并去掉 `compose.greptime.yaml` 里的用户名/密码变量。
-- traces 的 `x-greptime-pipeline-name: greptime_trace_v1` 需要外部 GreptimeDB 存在同名 pipeline；否则去掉该 header 或先创建 pipeline。
+- traces 的 `x-greptime-pipeline-name: greptime_trace_v2` 需要外部 GreptimeDB 存在同名 pipeline；否则去掉该 header 或先创建 pipeline。
 - 启动脚本使用 `greptime-demo` Compose 项目，生成文件保存在 `.runtime/`。Collector 配置见 [otelcol-config-greptime.yml](otelcol-config-greptime.yml)，Prometheus 模板见 [prometheus.yml](prometheus.yml)。
